@@ -1,0 +1,11 @@
+INHERIT: mkdocs.yml
+
+site_url: https://m0rtzz.github.io/paper-notes
+repo_url: https://github.com/M0rtzz/paper-notes
+
+exclude_docs: |
+  CNAME
+
+extra:
+  build_date: '1970-01-01'
+  cloudflare_analytics_token: ''

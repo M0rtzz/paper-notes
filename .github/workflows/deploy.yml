@@ -28,10 +28,10 @@ jobs:
       - name: Update build_date to today
         run: |
           today=$(date +%Y-%m-%d)
-          sed -i "s/build_date: '.*'/build_date: '${today}'/" mkdocs.yml
-      - run: mkdocs build --strict
+          sed -i "s/build_date: '.*'/build_date: '${today}'/" mkdocs.fork.yml
+      - run: mkdocs build --strict -f mkdocs.fork.yml
         continue-on-error: true
-      - run: mkdocs build
+      - run: mkdocs build -f mkdocs.fork.yml
       - name: Optimize search index for mobile
         run: python scripts/trim_search_index.py
       - uses: actions/upload-pages-artifact@v5
