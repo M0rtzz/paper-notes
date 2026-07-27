@@ -20,14 +20,32 @@
 {% endif %}
 
 {# Cloudflare Web Analytics — cookieless, no consent banner needed.
-   Token set in mkdocs.yml extra.cloudflare_analytics_token; empty = no script. #}
+   Load only on the canonical host so legacy GitHub Pages copies and previews
+   cannot contaminate production analytics. #}
 {% if config.extra.cloudflare_analytics_token %}
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "{{ config.extra.cloudflare_analytics_token }}"}'></script>
+<script data-site-url="{{ config.site_url | e }}"
+        data-analytics-token="{{ config.extra.cloudflare_analytics_token | e }}">
+(function() {
+  var analyticsConfig = document.currentScript.dataset;
+  var canonicalHost = new URL(analyticsConfig.siteUrl).hostname;
+  if (window.location.hostname !== canonicalHost) return;
+
+  var beacon = document.createElement('script');
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon = JSON.stringify({
+    token: analyticsConfig.analyticsToken
+  });
+  document.head.appendChild(beacon);
+})();
+</script>
 {% endif %}
 
+{% if page and page.url == 'search/' %}
+<meta name="robots" content="noindex,follow" />
+{% else %}
 <meta name="robots" content="index,follow,max-snippet:180,max-image-preview:large" />
 <meta name="googlebot" content="index,follow,max-snippet:180,max-image-preview:large" />
+{% endif %}
 
 <script>
 (function() {
@@ -288,6 +306,19 @@
     }
     return extra.length ? q + ' ' + extra.join(' ') : q;
   }
+  window.__pnExpand = expand;
+
+  // ── Press Enter in the header search box → open the full /search/ results page ──
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter') return;
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains('md-search__input')) return;
+    e.preventDefault(); e.stopPropagation();
+    var i = location.pathname.indexOf('/search/');
+    var b = i >= 0 ? location.pathname.slice(0, i + 1) : '/';
+    var v = t.value.trim();
+    location.href = b + 'search/' + (v ? '?q=' + encodeURIComponent(v) : '');
+  }, true);
 
   // ── Mobile: disable search worker entirely, use Bing ──
   if (isMobile) {
@@ -329,9 +360,15 @@
         onerror: null,
         terminate: function() { if (realWorker) realWorker.terminate(); },
         postMessage: function(msg) {
-          // Apply bilingual expansion
+          // Sanitize + bilingual-expand the query before it reaches lunr.
           if (msg && typeof msg.data === 'string' && msg.data.length > 0 && msg.data.length < 200) {
-            msg = Object.assign({}, msg, { data: expand(msg.data) });
+            // Strip lunr query-syntax metacharacters. A literal ':' (field
+            // separator), '~' (fuzzy), '^' (boost) or '*' (wildcard) in the raw
+            // text makes lunr throw QueryParseError -> 0 results. This is why
+            // pasting a paper's full title like "Cog-RAG: Cognitive-Inspired ..."
+            // returned "no results": the ':' broke the query parser.
+            var cleaned = msg.data.replace(/[:~^*]/g, ' ').replace(/\s+/g, ' ').trim();
+            msg = Object.assign({}, msg, { data: expand(cleaned) });
           }
           if (realWorker) {
             realWorker.postMessage(msg);
@@ -430,7 +467,7 @@
       '" target="_blank" rel="noopener" style="color:var(--md-accent-fg-color);font-size:0.85rem;">' +
       '🔍 全文深度搜索「' + query.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '」(via Bing)</a>' +
       '<span style="display:block;font-size:0.75rem;color:var(--md-default-fg-color--light);margin-top:2px;">' +
-      '站内搜索仅匹配标题和标签，点此搜索全文内容</span>';
+      '站内搜索仅匹配标题、标签和关键词，点此搜索全文内容</span>';
 
     if (existing) {
       existing.innerHTML = html;
@@ -456,6 +493,58 @@
     if (!input) return;
     input.addEventListener('input', schedule);
     input.addEventListener('focus', schedule);
+  });
+})();
+</script>
+
+<!-- Promote near-exact title matches to the top of search results -->
+<script>
+(function() {
+  // Why: lunr (BM25) length-normalization penalizes long titles, so pasting a
+  // paper's FULL title can rank that paper BELOW shorter titles that merely
+  // share one common token (e.g. "hypergraph"). We re-rank the *rendered*
+  // results client-side: when one result's title covers almost all of the
+  // query's words, we move it to the top. We never use a MutationObserver
+  // (it would loop → OOM); we re-apply on the input event with a few short
+  // delayed passes so it survives Material's async re-render.
+  var SEP = /[\s\u200b\-\.\,\!\?\;\:\(\)\[\]\{\}\/\|]+/;
+  function toks(s) {
+    return (s || '').toLowerCase().split(SEP).filter(function(t){ return t.length >= 2; });
+  }
+  function promote() {
+    var input = document.querySelector('.md-search__input');
+    var list = document.querySelector('.md-search-result__list');
+    if (!input || !list) return;
+    var q = input.value.trim();
+    if (q.length < 8) return;                 // only long, title-like queries
+    var qToks = toks(q);
+    if (qToks.length < 3) return;             // leave short keyword searches alone
+    var qSet = {}; qToks.forEach(function(t){ qSet[t] = true; });
+    var items = [].slice.call(list.children).filter(function(el){
+      return el.classList && el.classList.contains('md-search-result__item');
+    });
+    if (items.length < 2) return;
+    var best = null, bestScore = 0;
+    items.forEach(function(it) {
+      var h = it.querySelector('h1, .md-search-result__title');
+      var tToks = toks(h ? h.textContent : '');
+      if (!tToks.length) return;
+      var tSet = {}; tToks.forEach(function(t){ tSet[t] = true; });
+      var hit = 0; qToks.forEach(function(t){ if (tSet[t]) hit++; });
+      var coverage = hit / qToks.length;      // share of query words found in title
+      if (coverage > bestScore) { bestScore = coverage; best = it; }
+    });
+    // Only reorder when the best title clearly IS what the user typed.
+    if (best && bestScore >= 0.8 && best !== list.firstElementChild) {
+      list.insertBefore(best, list.firstElementChild);
+    }
+  }
+  function schedule() {
+    [180, 420, 800].forEach(function(d){ setTimeout(promote, d); });
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    var input = document.querySelector('.md-search__input');
+    if (input) input.addEventListener('input', schedule);
   });
 })();
 </script>

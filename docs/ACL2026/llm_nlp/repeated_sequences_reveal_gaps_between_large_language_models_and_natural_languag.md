@@ -13,7 +13,6 @@ tags:
   - "熵增长分析"
 ---
 
-<!-- 由 src/gen_stubs.py 自动生成 -->
 # Repeated Sequences Reveal Gaps between Large Language Models and Natural Language
 
 **会议**: ACL 2026  
@@ -73,6 +72,7 @@ flowchart TD
 ## 实验关键数据
 
 ### 数据集规模
+
 | 数据集 | 数量 | 平均长度（字符） |
 |--------|------|-----------------|
 | gpt-3.5turbo | 100 | 35,045 ± 2,287 |
@@ -82,6 +82,7 @@ flowchart TD
 | nl（匹配各 GPT 长度） | 各100 | 对应匹配 |
 
 ### 核心统计检验结果
+
 | 对比 | $\beta$ 差异 | $\gamma$ 差异 | p 值 |
 |------|-------------|-------------|------|
 | gpt-5 vs nl-5 | GPT 显著更大 | GPT 显著更大 | ≈0 |

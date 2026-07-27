@@ -13,7 +13,6 @@ tags:
   - "bleedthrough removal"
 ---
 
-<!-- 由 src/gen_stubs.py 自动生成 -->
 # scSplit: Bringing Severity Cognizance to Image Decomposition in Fluorescence Microscopy
 
 **会议**: NEURIPS2025  
@@ -122,9 +121,9 @@ tags:
 
 - [\[CVPR 2025\] A Flag Decomposition for Hierarchical Datasets](../../CVPR2025/image_restoration/a_flag_decomposition_for_hierarchical_datasets.md)
 - [\[ECCV 2024\] DenoiSplit: A Method for Joint Microscopy Image Splitting and Unsupervised Denoising](../../ECCV2024/image_restoration/denoisplit_a_method_for_joint_microscopy_image_splitting_and_unsupervised_denois.md)
+- [\[CVPR 2026\] ReasonX: MLLM-Guided Intrinsic Image Decomposition](../../CVPR2026/image_restoration/reasonx_mllm-guided_intrinsic_image_decomposition.md)
 - [\[NeurIPS 2025\] Learning Cocoercive Conservative Denoisers via Helmholtz Decomposition for Poisson Inverse Problems](learning_cocoercive_conservative_denoisers_via_helmholtz_decomposition_for_poiss.md)
 - [\[ICCV 2025\] Lightweight and Fast Real-time Image Enhancement via Decomposition of the Spatial-aware Lookup Tables](../../ICCV2025/image_restoration/lightweight_and_fast_real-time_image_enhancement_via_decomposition_of_the_spatia.md)
-- [\[CVPR 2026\] Time-Specialized Event-Image Alignment for Blur-to-Video Decomposition](../../CVPR2026/image_restoration/time-specialized_event-image_alignment_for_blur-to-video_decomposition.md)
 
 </div>
 

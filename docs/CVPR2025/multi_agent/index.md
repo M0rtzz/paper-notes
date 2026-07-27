@@ -1,11 +1,11 @@
 ---
 title: >-
-  CVPR2025 多智能体论文汇总 · 3篇论文解读
+  CVPR2025 Multi-Agent论文汇总 · 3篇论文解读
 description: >-
-  3篇CVPR2025的多智能体方向论文解读，涵盖 Agent、LLM等方向。覆盖该方向前沿研究进展与技术创新，每篇含一句话总结、核心思想、方法详解、实验结果与局限性分析，5分钟读懂一篇论文核心思想，助你快速跟进AI领域最新研究动态、学术前沿趋势与核心技术突破。
+  3篇CVPR2025的 Multi-Agent 方向论文解读，涵盖 Agent、LLM等方向。覆盖该方向前沿研究进展与技术创新，每篇含一句话总结、核心思想、方法详解、实验结果与局限性分析，5分钟读懂一篇论文核心思想，助你快速跟进AI领域最新研究动态、学术前沿趋势与核心技术突破。
 tags:
   - "CVPR2025"
-  - "多智能体"
+  - "Multi-Agent"
   - "论文解读"
   - "论文笔记"
   - "Agent"
@@ -21,11 +21,11 @@ item_total: 3
 ---
 
 <!-- 由 src/gen_blog_index.py 自动生成 -->
-# 👥 多智能体
+# 👥 Multi-Agent
 
 **📷 CVPR2025** · **3** 篇论文解读
 
-📌 **同领域跨会议浏览：** [📷 CVPR2026 (9)](../../CVPR2026/multi_agent/index.md) · [🧪 ICML2026 (15)](../../ICML2026/multi_agent/index.md) · [💬 ACL2026 (38)](../../ACL2026/multi_agent/index.md) · [🔬 ICLR2026 (15)](../../ICLR2026/multi_agent/index.md) · [🤖 AAAI2026 (26)](../../AAAI2026/multi_agent/index.md) · [🧠 NeurIPS2025 (17)](../../NeurIPS2025/multi_agent/index.md)
+📌 **同领域跨会议浏览：** [📷 CVPR2026 (2)](../../CVPR2026/multi_agent/index.md) · [🔬 ICLR2026 (47)](../../ICLR2026/multi_agent/index.md) · [💬 ACL2026 (39)](../../ACL2026/multi_agent/index.md) · [🧪 ICML2026 (24)](../../ICML2026/multi_agent/index.md) · [🤖 AAAI2026 (26)](../../AAAI2026/multi_agent/index.md) · [🧠 NeurIPS2025 (17)](../../NeurIPS2025/multi_agent/index.md)
 
 🔥 **高频主题：** Agent ×2
 

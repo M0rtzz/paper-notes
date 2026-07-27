@@ -13,7 +13,6 @@ tags:
   - "检索增强推理"
 ---
 
-<!-- 由 src/gen_stubs.py 自动生成 -->
 # Rerank Before You Reason: Analyzing Reranking Tradeoffs through Effective Token Cost in Deep Search Agents
 
 **会议**: ACL 2026 Findings  
@@ -61,6 +60,7 @@ listwise 重排序本身也烧 token，于是论文进一步问：能否用更�
 ## 实验关键数据
 
 ### One-shot 重排序效果（NDCG@5）
+
 | 配置 | d=0 | d=10 | d=20 | d=50 |
 |------|-----|------|------|------|
 | 无重排序 | 19.72 | — | — | — |
@@ -70,6 +70,7 @@ listwise 重排序本身也烧 token，于是论文进一步问：能否用更�
 | oss-120b-med | — | 29.78 | 36.63 | **46.05** |
 
 ### 端到端深度搜索准确率（Accuracy %）
+
 | 搜索智能体 | d=0 | d=10 | d=20 | d=50 |
 |------------|-----|------|------|------|
 | oss-20b-low | 17.33 | 19.64 | 22.96 | 25.73 |

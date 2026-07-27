@@ -1,11 +1,11 @@
 ---
 title: >-
-  ACL2025 医疗NLP论文汇总 · 31篇论文解读
+  ACL2025 医疗LLM论文汇总 · 31篇论文解读
 description: >-
-  31篇ACL2025的医疗 NLP 方向论文解读，涵盖医学影像、LLM、对话系统、问答、RAG、对齐/RLHF等方向。覆盖该方向前沿研究进展与技术创新，每篇含一句话总结、核心思想、方法详解、实验结果与局限性分析，5分钟读懂一篇论文核心思想。
+  31篇ACL2025的医疗 LLM 方向论文解读，涵盖医学影像、LLM、对话系统、问答、RAG、对齐/RLHF等方向。覆盖该方向前沿研究进展与技术创新，每篇含一句话总结、核心思想、方法详解、实验结果与局限性分析，5分钟读懂一篇论文核心思想。
 tags:
   - "ACL2025"
-  - "医疗 NLP"
+  - "医疗 LLM"
   - "论文解读"
   - "论文笔记"
   - "医学影像"
@@ -79,11 +79,11 @@ item_total: 31
 ---
 
 <!-- 由 src/gen_blog_index.py 自动生成 -->
-# 🩺 医疗 NLP
+# 🩺 医疗 LLM
 
 **💬 ACL2025** · **31** 篇论文解读
 
-📌 **同领域跨会议浏览：** [📷 CVPR2026 (1)](../../CVPR2026/medical_nlp/index.md) · [🧪 ICML2026 (2)](../../ICML2026/medical_nlp/index.md) · [💬 ACL2026 (47)](../../ACL2026/medical_nlp/index.md) · [🔬 ICLR2026 (13)](../../ICLR2026/medical_nlp/index.md) · [🤖 AAAI2026 (12)](../../AAAI2026/medical_nlp/index.md) · [🧠 NeurIPS2025 (17)](../../NeurIPS2025/medical_nlp/index.md)
+📌 **同领域跨会议浏览：** [📷 CVPR2026 (1)](../../CVPR2026/medical_nlp/index.md) · [🔬 ICLR2026 (20)](../../ICLR2026/medical_nlp/index.md) · [💬 ACL2026 (47)](../../ACL2026/medical_nlp/index.md) · [🧪 ICML2026 (4)](../../ICML2026/medical_nlp/index.md) · [🤖 AAAI2026 (12)](../../AAAI2026/medical_nlp/index.md) · [🧠 NeurIPS2025 (17)](../../NeurIPS2025/medical_nlp/index.md)
 
 🔥 **高频主题：** 医学影像 ×24 · LLM ×6 · 对话系统 ×4 · 问答 ×4 · RAG ×4
 
