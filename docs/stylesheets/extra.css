@@ -596,3 +596,17 @@ aside.paper-seo-summary {
   overflow-x: auto;
 }
 
+/* MathJax injects a similar rule at runtime. Keeping this fallback in the
+   site CSS prevents assistive MathML from leaking during instant navigation. */
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0 0 !important;
+  border: 0 !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  user-select: none;
+}
