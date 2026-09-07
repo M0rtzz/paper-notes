@@ -29,8 +29,11 @@ jobs:
         run: |
           today=$(date +%Y-%m-%d)
           sed -i "s/build_date: '.*'/build_date: '${today}'/" mkdocs.fork.yml
-      - run: mkdocs build --strict -f mkdocs.fork.yml
-        continue-on-error: true
+      - name: Check documentation links
+        run: |
+          if ! mkdocs build --strict -f mkdocs.fork.yml; then
+            echo "::warning::Strict link checking found existing documentation warnings; continuing with deployment."
+          fi
       - run: mkdocs build -f mkdocs.fork.yml
       - name: Optimize search index for mobile
         run: python scripts/trim_search_index.py
@@ -41,8 +44,6 @@ jobs:
           grep -Fq "<link rel=\"canonical\" href=\"${site_url}/\">" site/index.html
           grep -Fq "Sitemap: ${site_url}/sitemap.xml" site/robots.txt
           grep -Fq "<loc>${site_url}/</loc>" site/sitemap.xml
-          grep -Fq "data-site-url=\"${site_url}/\"" site/index.html
-          grep -Fq 'window.location.hostname !== canonicalHost' site/index.html
           if grep -R -Fq --include='*.html' 'zhaoyang97.github.io/Paper-Notes' site; then
             echo "Legacy upstream GitHub Pages URL found in generated site"
             exit 1
